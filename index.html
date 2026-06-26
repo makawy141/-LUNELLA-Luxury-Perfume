@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LUNELLA | Luxury Perfume</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+--primary:#6d28d9;
+--secondary:#8b5cf6;
+--dark:#12061f;
+--card:#1d1030;
+--text:#ffffff;
+--light:#d6bcfa;
+--glass:rgba(255,255,255,.08);
+
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+
+background:
+
+radial-gradient(circle at top,#34115e,#160a26,#09030f);
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+body::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+body::-webkit-scrollbar-thumb{
+
+background:#7c3aed;
+
+border-radius:20px;
+
+}
+
+header{
+
+position:fixed;
+
+top:0;
+
+width:100%;
+
+z-index:999;
+
+backdrop-filter:blur(18px);
+
+background:rgba(12,6,25,.55);
+
+padding:18px 8%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+transition:.4s;
+
+}
+
+.logo{
+
+font-size:34px;
+
+font-weight:900;
+
+letter-spacing:5px;
+
+color:#fff;
+
+}
+
+nav{
+
+display:flex;
+
+gap:30px;
+
+}
+
+nav a{
+
+text-decoration:none;
+
+color:white;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#b794f4;
+
+}
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+padding:20px;
+
+background:
+
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
+
+url("hero.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+}
+
+.hero h1{
+
+font-size:75px;
+
+font-weight:900;
+
+margin-bottom:15px;
+
+}
+
+.hero p{
+
+font-size:22px;
+
+color:#ddd;
+
+margin-bottom:40px;
+
+}
+
+.shopBtn{
+
+padding:18px 45px;
+
+background:linear-gradient(45deg,#7c3aed,#9333ea);
+
+border-radius:50px;
+
+text-decoration:none;
+
+color:white;
+
+font-size:20px;
+
+font-weight:bold;
+
+transition:.35s;
+
+box-shadow:0 15px 30px rgba(124,58,237,.35);
+
+}
+
+.shopBtn:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 20px 40px rgba(124,58,237,.55);
+
+}
+
+section{
+
+padding:90px 8%;
+
+}
+
+.title{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:60px;
+
+font-weight:900;
+
+}
+
+.products{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+gap:35px;
+
+}
+
+.card{
+
+background:var(--glass);
+
+border:1px solid rgba(255,255,255,.1);
+
+border-radius:25px;
+
+overflow:hidden;
+
+backdrop-filter:blur(15px);
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+.card:hover{
+
+transform:translateY(-12px);
+
+}
+
+.card img{
+
+width:100%;
+
+height:340px;
+
+object-fit:cover;
+
+}
+
+.info{
+
+padding:22px;
+
+}
+
+.info h2{
+
+font-size:28px;
+
+margin-bottom:12px;
+
+}
+
+.info button{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+background:#7c3aed;
+
+color:white;
+
+font-size:18px;
+
+border-radius:12px;
+
+cursor:pointer;
+
+margin-top:20px;
+
+transition:.3s;
+
+}
+
+.info button:hover{
+
+background:#9333ea;
+
+}
+
+#details{
+
+display:none;
+
+animation:fade .5s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.productPage{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:50px;
+
+align-items:center;
+
+}
+
+.productPage img{
+
+width:100%;
+
+border-radius:25px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+
+}
+
+.desc h1{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+}
+
+.desc p{
+
+line-height:2;
+
+color:#ddd;
+
+font-size:18px;
+
+}
+.sizes{
+
+margin-top:40px;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+gap:20px;
+
+}
+
+.size{
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.12);
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.35s;
+
+cursor:pointer;
+
+}
+
+.size:hover{
+
+transform:translateY(-8px);
+
+border-color:#8b5cf6;
+
+box-shadow:0 15px 35px rgba(139,92,246,.35);
+
+}
+
+.size h3{
+
+font-size:30px;
+
+margin-bottom:15px;
+
+}
+
+.old{
+
+text-decoration:line-through;
+
+color:#9ca3af;
+
+font-size:18px;
+
+}
+
+.new{
+
+font-size:34px;
+
+font-weight:900;
+
+margin:15px 0;
+
+color:#c084fc;
+
+}
+
+.discount{
+
+display:inline-block;
+
+padding:8px 18px;
+
+border-radius:50px;
+
+background:#22c55e;
+
+font-weight:bold;
+
+margin-bottom:20px;
+
+}
+
+.buy{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:18px;
+
+font-weight:bold;
+
+background:linear-gradient(45deg,#7c3aed,#9333ea);
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.buy:hover{
+
+transform:scale(1.05);
+
+}
+
+.back{
+
+margin-top:40px;
+
+padding:16px 35px;
+
+border:none;
+
+border-radius:50px;
+
+background:white;
+
+color:#6d28d9;
+
+font-size:18px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+footer{
+
+padding:50px;
+
+text-align:center;
+
+color:#b9b9b9;
+
+}
+
+@media(max-width:900px){
+
+.hero h1{
+
+font-size:45px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+.productPage{
+
+grid-template-columns:1fr;
+
+}
+
+nav{
+
+display:none;
+
+}
+
+header{
+
+justify-content:center;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+LUNELLA
+
+</div>
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#products">Products</a>
+
+<a href="#">About</a>
+
+<a href="#">Contact</a>
+
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div>
+
+<h1>Luxury Perfume Collection</h1>
+
+<p>
+
+Every Scent Tells A Story
+
+</p>
+
+<a class="shopBtn" href="#products">
+
+Shop Now
+
+</a>
+
+</div>
+
+</section>
+
+<section id="products">
+
+<h2 class="title">
+
+Our Collection
+
+</h2>
+
+<div class="products">
+<div class="card">
+
+<img src="jasmine-bloom.jpg.jpeg">
+
+<div class="info">
+
+<h2>Jasmine Bloom</h2>
+
+<button onclick="openProduct(
+'Jasmine Bloom',
+'jasmine-bloom.jpg.jpeg',
+'Top Notes: Bergamot, Green Notes<br><br>Heart Notes: Jasmine Sambac, White Flowers<br><br>Base Notes: Musk, Amber, Sandalwood'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+<div class="card">
+
+<img src="blue-aura.jpg.jpeg">
+
+<div class="info">
+
+<h2>Blue Aura(For men)</h2>
+
+<button onclick="openProduct(
+'Blue Aura',
+'blue-aura.jpg.jpeg',
+'Top Notes: Grapefruit, Mandarin Orange, Marine Notes<br><br>Heart Notes: Bay Leaf, Jasmine<br><br>Base Notes: Ambergris, Guaiac Wood, Musk'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="oryn.jpg.jpeg">
+
+<div class="info">
+
+<h2>Oryn(Unisex)</h2>
+
+<button onclick="openProduct(
+'Oryn',
+'oryn.jpg.jpeg',
+'Top Notes: Bergamot, Lemon, Mandarin<br><br>Heart Notes: Lavender, Jasmine<br><br>Base Notes: Amber, Musk, Sandalwood'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="pavia.jpg.jpeg">
+
+<div class="info">
+
+<h2>Pavia(Unisex)</h2>
+
+<button onclick="openProduct(
+'Pavia',
+'pavia.jpg.jpeg',
+'Top Notes: Incense, Saffron<br><br>Heart Notes: Oud, Cedarwood, Sandalwood<br><br>Base Notes: Vanilla, Amber, Musk'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+<div class="card">
+
+<img src="velvet-parma.jpg.jpeg">
+
+<div class="info">
+
+<h2>Velvet Parma</h2>
+
+<button onclick="openProduct(
+'Velvet Parma',
+'velvet-parma.jpg.jpeg',
+'Top Notes: Caramel<br><br>Heart Notes: Honey, Coumarin<br><br>Base Notes: Vanilla, White Musk'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="vanilla-28.jpg.jpeg">
+
+<div class="info">
+
+<h2>Vanilla 28</h2>
+
+<button onclick="openProduct(
+'Vanilla 28',
+'vanilla-28.jpg.jpeg',
+'Top Notes: Vanilla Orchid, Jasmine<br><br>Heart Notes: Brown Sugar, Tonka Bean<br><br>Base Notes: Vanilla, Amber, Musk, Patchouli'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="velvet-kiss.jpg.jpeg">
+
+<div class="info">
+
+<h2>Velvet Kiss</h2>
+
+<button onclick="openProduct(
+'Velvet Kiss',
+'velvet-kiss.jpg.jpeg',
+'Top Notes: Fresh Strawberry, Strawberry Jam<br><br>Heart Notes: Cream Cheese Accord, Vanilla Cream<br><br>Base Notes: Biscuit Accord, Vanilla, Sugar'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="fruvia.jpg.jpeg">
+
+<div class="info">
+
+<h2>Fruvia</h2>
+
+<button onclick="openProduct(
+'Fruvia',
+'fruvia.jpg.jpeg',
+'Top Notes: Strawberry, Blackcurrant, Citrus Notes<br><br>Heart Notes: Peach, Freesia, Jasmine<br><br>Base Notes: Raspberry, Musk, Amber'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="marshmallow.jpg.jpeg">
+
+<div class="info">
+
+<h2>Marshmallow</h2>
+
+<button onclick="openProduct(
+'Marshmallow',
+'marshmallow.jpg.jpeg',
+'Top Notes: Strawberry, Bergamot, Lemon<br><br>Heart Notes: Marshmallow, Coconut Flakes, Freesia<br><br>Base Notes: Vanilla, Musk, Ambrox'
+)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="details">
+
+<div class="productPage">
+
+<img id="productImage" alt="LUNELLA Perfume">
+
+<div class="desc">
+
+<h1 id="productName"></h1>
+
+<p id="productDescription"></p>
+
+<div class="sizes">
+
+<div class="size">
+
+<h3> 10 ML</h3>
+
+<div class="old">89 EGP</div>
+
+<div class="new">79 EGP</div>
+
+<div class="discount">
+
+11% OFF
+
+</div>
+
+<button class="buy" onclick="order(10,79)">
+
+Buy now
+
+</button>
+
+</div>
+
+<div class="size">
+
+<h3> 30 ML</h3>
+
+<div class="old">325 EGP</div>
+
+<div class="new">285 EGP</div>
+
+<div class="discount">
+
+12% OFF
+
+</div>
+
+<button class="buy" onclick="order(30,285)">
+
+Buy now
+
+</button>
+
+</div>
+
+<div class="size">
+
+<h3> 50 ML</h3>
+
+<div class="old">450 EGP</div>
+
+<div class="new">399 EGP</div>
+
+<div class="discount">
+
+11% OFF
+
+</div>
+
+<button class="buy" onclick="order(50,399)">
+
+Buy now
+
+</button>
+
+</div>
+
+</div>
+
+<button class="back" onclick="backHome()">
+
+رجوع
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 LUNELLA Luxury Perfume
+
+</footer>
+
+<script>
+    let currentProduct = "";
+
+function openProduct(name, image, description) {
+
+currentProduct = name;
+
+document.getElementById("products").style.display = "none";
+
+document.getElementById("details").style.display = "block";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+document.getElementById("productName").innerHTML = name;
+
+document.getElementById("productImage").src = image;
+
+document.getElementById("productDescription").innerHTML = description;
+
+}
+
+function backHome(){
+
+document.getElementById("details").style.display="none";
+
+document.getElementById("products").style.display="block";
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+function order(size,price){
+
+let message=
+
+`أريد طلب
+
+${currentProduct}
+
+الحجم : ${size} ML
+
+السعر : ${price} EGP`;
+
+window.open(
+
+`https://wa.me/201017099325?text=${encodeURIComponent(message)}`,
+
+"_blank"
+
+);
+
+}
+
+window.addEventListener("scroll",()=>{
+
+const header=document.querySelector("header");
+
+if(window.scrollY>50){
+
+header.style.background="rgba(10,5,25,.95)";
+
+header.style.padding="15px 8%";
+
+}
+
+else{
+
+header.style.background="rgba(12,6,25,.55)";
+
+header.style.padding="18px 8%";
+
+}
+
+});
+
+document.querySelectorAll(".card").forEach((card,index)=>{
+
+card.style.opacity="0";
+
+card.style.transform="translateY(50px)";
+
+setTimeout(()=>{
+
+card.style.transition=".6s";
+
+card.style.opacity="1";
+
+card.style.transform="translateY(0)";
+
+},index*150);
+
+});
+
+</script>
+
+</body>
+
+</html>
